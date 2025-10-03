@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import UserList from "./pages/UserList";
+import UserDetails from "./pages/UserDetails";
+import AddUser from "./pages/AddUser";
+import EditUser from "./pages/EditUser";
+import { AppBar, Toolbar, Typography, Button, Container } from "@mui/material";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+            Menaxhimi i perdorueseve
+          </Typography>
+          <Button color="inherit" component={Link} to="/">Perdoruesit</Button>
+          <Button color="inherit" component={Link} to="/add">Shto perdoruesin</Button>
+        </Toolbar>
+      </AppBar>
+
+      <Container sx={{ marginTop: 3 }}>
+        <Routes>
+          <Route path='/' element={<UserList />}/>
+          <Route path='/user/:id' element={<UserDetails />}/>
+          <Route path='/add' element={<AddUser />}/>
+          <Route path="/edit/:id" element={<EditUser />} />
+        </Routes>
+      </Container>
+    </Router>
   );
 }
 
